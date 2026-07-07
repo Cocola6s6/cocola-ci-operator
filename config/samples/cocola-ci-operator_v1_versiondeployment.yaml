@@ -1,0 +1,25 @@
+apiVersion: cocola-ci-operator.cocola.top/v1
+kind: VersionDeployment
+metadata:
+  labels:
+    app.kubernetes.io/name: cocola-ci-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: versiondeployment
+spec:
+  version: feat-nginx
+  components:
+    - name: service-a
+      image: nginx:1.27
+      replicas: 1
+      serverPort: 80
+      probe:
+        path: /
+        port: 80
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 200m
+          memory: 256Mi
+      configMapData: ""
